@@ -157,7 +157,7 @@ export default function ModelDiagnosticsPage() {
                 <tr>
                   <th>Behaviour Modules</th>
                   <td>
-                    CentroidTracker (motrackers) • SciPy KDTree Density • Euclidean TDP • Sliding-Window Inactivity
+                    ByteTrack / CentroidTracker • Spatial Density • Euclidean TDP • Sliding-Window Inactivity
                   </td>
                 </tr>
               </tbody>

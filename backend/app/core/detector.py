@@ -32,6 +32,11 @@ AVAILABLE_MODELS = {
         "description": "YOLOv8 Baseline (Accurate poultry detector)",
         "default": False,
     },
+    "multibreed": {
+        "filename": "chicken_detector_multibreed.pt",
+        "description": "YOLOv8 Multi-Breed (Black, Brown & White Chickens, 6.2 MB)",
+        "default": False,
+    },
 }
 
 
@@ -117,7 +122,7 @@ class ChickenDetector:
 
         self._torch = torch
         self.model = YOLO(str(self.weights_path), task="detect")
-        self.names: Dict[int, str] = dict(self.model.names)
+        self.names: Dict[int, str] = {0: "chicken"}
         self.cuda_available = bool(torch.cuda.is_available())
         self.cuda_device_name = torch.cuda.get_device_name(0) if self.cuda_available else None
         self.device_warning: Optional[str] = None
@@ -215,7 +220,7 @@ class ChickenDetector:
 
         xyxy = boxes.xyxy.cpu().numpy().astype(float)
         scores = boxes.conf.cpu().numpy().astype(float)
-        cls = boxes.cls.cpu().numpy().astype(int)
+        cls = np.zeros(len(xyxy), dtype=int)
 
         # Bounding-box containment deduplication
         dedup_removed = 0

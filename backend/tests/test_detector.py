@@ -9,10 +9,14 @@ from app.core.density import analyze_density
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 BACKEND_DIR = Path(__file__).resolve().parents[1]
+ASSETS_TEST_IMG = REPO_ROOT.parent / "assets" / "datasets" / "test_images" / "frame00097.png"
+LOCAL_TEST_IMG = REPO_ROOT / "data" / "test_images" / "frame00097.png"
+FALLBACK_TEST_IMG = REPO_ROOT / "img_test" / "frame00097.png"
+
 TEST_IMAGE = (
-    (REPO_ROOT / "data" / "test_images" / "frame00097.png")
-    if (REPO_ROOT / "data" / "test_images").is_dir()
-    else (REPO_ROOT / "img_test" / "frame00097.png")
+    ASSETS_TEST_IMG
+    if ASSETS_TEST_IMG.is_file()
+    else (LOCAL_TEST_IMG if LOCAL_TEST_IMG.is_file() else FALLBACK_TEST_IMG)
 )
 OUTPUTS_DIR = BACKEND_DIR / "outputs"
 

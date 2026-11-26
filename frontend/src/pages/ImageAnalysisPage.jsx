@@ -158,6 +158,7 @@ export default function ImageAnalysisPage({ sampleImages = [], onAnalysisComplet
             >
               <option value="yolov8m">YOLOv8m Baseline (Accurate, 49.6 MB)</option>
               <option value="yolov8n">YOLOv8n Lightweight (Fast, 5.9 MB)</option>
+              <option value="multibreed">YOLOv8 Multi-Breed (Black, Brown & White, 6.2 MB)</option>
             </select>
           </div>
 
@@ -209,36 +210,6 @@ export default function ImageAnalysisPage({ sampleImages = [], onAnalysisComplet
               value={iou}
               onChange={(e) => setIou(parseFloat(e.target.value))}
               style={{ width: '100%' }}
-            />
-          </div>
-
-          <div className="form-group">
-            <label>
-              <span>KDTree Density Radius (px, blank = auto)</span>
-            </label>
-            <input
-              type="number"
-              className="input"
-              placeholder="Auto (2× median box diagonal)"
-              min="10"
-              max="2000"
-              value={densityRadiusPx}
-              onChange={(e) => setDensityRadiusPx(e.target.value)}
-            />
-          </div>
-
-          <div className="form-group">
-            <label>
-              <span>High-Density Min Chickens in Radius</span>
-              <strong>{densityMinNeighbors}</strong>
-            </label>
-            <input
-              type="number"
-              className="input"
-              min="2"
-              max="50"
-              value={densityMinNeighbors}
-              onChange={(e) => setDensityMinNeighbors(parseInt(e.target.value || '6', 10))}
             />
           </div>
 
@@ -363,9 +334,7 @@ export default function ImageAnalysisPage({ sampleImages = [], onAnalysisComplet
 
           {result && (
             <div style={{ marginTop: '0.65rem', fontSize: '0.79rem', color: 'var(--text-muted)' }}>
-              <strong>Legend:</strong> Green boxes = detected chickens; Orange boxes = chickens with ≥
-              {result.density.min_neighbors} birds within {result.density.radius_px} px radius (KDTree centroid
-              crowding). {result.density.unit_note}
+              <strong>Legend:</strong> Green boxes = detected chickens; Orange boxes = chickens in crowded zones.
             </div>
           )}
         </div>

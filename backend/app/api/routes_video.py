@@ -32,10 +32,15 @@ ALLOWED_VIDEO_EXTS = {".mp4", ".avi", ".mov", ".mkv", ".webm"}
 ALLOWED_TRACKERS = {"bytetrack", "centroid"}
 MAX_VIDEO_BYTES = 500 * 1024 * 1024  # 500 MB
 SAFE_FILENAME_RE = re.compile(r"^[A-Za-z0-9_.\-]+$")
+PARENT_ASSETS_VIDEOS_DIR = REPO_ROOT.parent / "assets" / "datasets" / "sample_videos"
 REPO_VIDEOS_DIR = (
-    REPO_ROOT / "data" / "sample_videos"
-    if (REPO_ROOT / "data" / "sample_videos").is_dir()
-    else REPO_ROOT / "Tracker_Distance_Measure"
+    PARENT_ASSETS_VIDEOS_DIR
+    if PARENT_ASSETS_VIDEOS_DIR.is_dir()
+    else (
+        REPO_ROOT / "data" / "sample_videos"
+        if (REPO_ROOT / "data" / "sample_videos").is_dir()
+        else REPO_ROOT / "Tracker_Distance_Measure"
+    )
 )
 
 

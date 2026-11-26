@@ -14,10 +14,15 @@ REPO_ROOT = BACKEND_DIR.parent
 WEIGHTS_DIR = BACKEND_DIR / "weights"
 OUTPUTS_DIR = BACKEND_DIR / "outputs"
 TEMP_UPLOADS_DIR = BACKEND_DIR / "temp_uploads"
+PARENT_ASSETS_TEST_DIR = REPO_ROOT.parent / "assets" / "datasets" / "test_images"
 IMG_TEST_DIR = (
-    REPO_ROOT / "data" / "test_images"
-    if (REPO_ROOT / "data" / "test_images").is_dir()
-    else REPO_ROOT / "img_test"
+    PARENT_ASSETS_TEST_DIR
+    if PARENT_ASSETS_TEST_DIR.is_dir()
+    else (
+        REPO_ROOT / "data" / "test_images"
+        if (REPO_ROOT / "data" / "test_images").is_dir()
+        else REPO_ROOT / "img_test"
+    )
 )
 
 OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)

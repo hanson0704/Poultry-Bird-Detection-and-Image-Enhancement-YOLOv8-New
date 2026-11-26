@@ -39,8 +39,8 @@ Poultry-Bird-Detection-and-Image-Enhancement-YOLOv8/
 │   ├── app/                       # Application source code
 │   │   ├── api/                   # REST API routes (image, video, model, overview)
 │   │   └── core/                  # Vision & analytics pipeline (detector, tracker, distance, etc.)
-│   ├── tests/                     # 45 PyTest automated test suites
-│   ├── weights/                   # YOLOv8 model weights (best.pt and yolov8n.pt)
+│   ├── tests/                     # 45 PyTest automated test suites (100% passing)
+│   ├── weights/                   # YOLOv8 weights (best.pt, chicken_detector_yolov8n.pt, chicken_detector_multibreed.pt)
 │   ├── requirements.txt           # Backend-specific package requirements
 │   └── run.py                     # Backend server entry point
 │
@@ -49,14 +49,20 @@ Poultry-Bird-Detection-and-Image-Enhancement-YOLOv8/
 │   ├── dist/                      # Production build distribution
 │   └── package.json               # Frontend dependencies and scripts
 │
-├── data/                          # Dataset & Benchmark Directory
-│   ├── annotations/               # YOLO (.txt) and Pascal VOC (.xml) annotation files
-│   ├── test_images/               # Benchmark evaluation frames
-│   ├── train_images/              # Training image frames
-│   └── sample_videos/             # Sample tracking videos
+├── data/                          # Dataset pointer directory
+│   ├── .gitkeep                   # Directory placeholder
+│   └── README.md                  # Dataset setup & path resolution guide
 │
-├── docs/                          # Technical Documentation & Research Gaps
-│   └── LITERATURE_REVIEW_AND_RESEARCH_GAPS.md # Academic literature review and comparative analysis
+├── docs/                          # Technical Documentation & Research Assets
+│   ├── DATASET_AND_TRAINING_DETAILS.md        # Comprehensive dataset statistics & training hyperparameters
+│   ├── dataset_info.md                        # Multi-tier dataset summary and class mappings
+│   ├── LITERATURE_REVIEW_AND_RESEARCH_GAPS.md # Academic literature review and comparative analysis
+│   ├── Research_Project_Analysis.md           # Full research architecture & defense preparation guide
+│   ├── presentation_graphs/                   # Empirical training results & validation curves
+│   └── report_figures/                        # System architecture & ablation diagrams
+│
+├── scripts/                       # Training & Fine-Tuning Utilities
+│   └── train_multibreed.py        # Multi-breed domain adaptation fine-tuning script
 │
 ├── start_backend.bat              # One-click Windows launcher for FastAPI backend
 ├── start_frontend.bat             # One-click Windows launcher for Vite frontend

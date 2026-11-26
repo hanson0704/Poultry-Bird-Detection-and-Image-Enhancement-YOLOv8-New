@@ -206,6 +206,7 @@ export default function VideoAnalysisPage({ onAnalysisCompleted }) {
             >
               <option value="yolov8m">YOLOv8m Baseline (Accurate, 49.6 MB)</option>
               <option value="yolov8n">YOLOv8n Lightweight (Fast, 5.9 MB)</option>
+              <option value="multibreed">YOLOv8 Multi-Breed (Black, Brown & White, 6.2 MB)</option>
             </select>
           </div>
 
